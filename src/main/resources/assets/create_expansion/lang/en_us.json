@@ -7,6 +7,11 @@
   "block.create_expansion.water_strainer": "Water Strainer",
   "block.create_expansion.bedrock_extractor": "Bedrock Extractor",
   "block.create_expansion.reverse_motor": "Reverse Motor",
+  "block.create_expansion.heat_burner": "Heat Burner",
+  "block.create_expansion.superheated_heat_burner": "Superheated Heat Burner",
+  "block.create_expansion.furnace_generator": "Furnace Generator",
+  "block.create_expansion.heat_pipe": "Heat Pipe",
+  "block.create_expansion.solar_panel": "Solar Panel",
 
   "create_expansion.jei.category.water_strainer": "Water Strainer",
   "create_expansion.jei.water_strainer.chance": "Chance: %s%%",

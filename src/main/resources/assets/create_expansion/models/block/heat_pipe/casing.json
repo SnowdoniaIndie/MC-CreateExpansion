@@ -1,0 +1,22 @@
+﻿{
+  "render_type": "minecraft:cutout_mipped",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "create_expansion:block/heat_pipe",
+		"particle": "block/copper_block"
+	},
+	"elements": [
+		{
+			"from": [4, 4, 4],
+			"to": [12, 12, 12],
+			"faces": {
+				"north": {"uv": [1, 11, 6, 16], "texture": "#0"},
+				"east": {"uv": [1, 11, 6, 16], "texture": "#0"},
+				"south": {"uv": [1, 11, 6, 16], "texture": "#0"},
+				"west": {"uv": [1, 11, 6, 16], "texture": "#0"},
+				"up": {"uv": [1, 11, 6, 16], "texture": "#0"},
+				"down": {"uv": [1, 11, 6, 16], "texture": "#0"}
+			}
+		}
+	]
+}

@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "create_expansion:block/furnace_generator/furnace_generator" }
+  }
+}

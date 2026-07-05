@@ -26,6 +26,9 @@ public class Mod_Config {
     /** Maximum FE the Reverse Motor pushes out per face per tick. */
     public static final ModConfigSpec.IntValue REVERSE_MOTOR_MAX_OUTPUT;
 
+    /** Safety bound on how many blocks one heat network may span. */
+    public static final ModConfigSpec.IntValue HEAT_NETWORK_MAX_SIZE;
+
     public static final ModConfigSpec SPEC;
 
     static {
@@ -65,6 +68,16 @@ public class Mod_Config {
         REVERSE_MOTOR_MAX_OUTPUT = BUILDER
                 .comment("Maximum FE the Reverse Motor pushes out per face each tick.")
                 .defineInRange("reverseMotorMaxOutput", 10000, 0, Integer.MAX_VALUE);
+
+        BUILDER.pop();
+
+        BUILDER.comment("Heat unit network (Furnace Generators, Heat Burners).")
+                .push("heat");
+
+        HEAT_NETWORK_MAX_SIZE = BUILDER
+                .comment("Maximum number of blocks (pipes + generators + burners) a single heat network",
+                        "may span. A safety bound so an enormous pipe blob can't stall the server when edited.")
+                .defineInRange("heatNetworkMaxSize", 4096, 1, Integer.MAX_VALUE);
 
         BUILDER.pop();
         SPEC = BUILDER.build();

@@ -46,5 +46,12 @@ public class Mod_Capabilities {
                         ? null
                         : blockEntity.getEnergyStorage()
         );
+
+        // The Furnace Generator exposes its fuel slot on every face so hoppers/pipes can feed coal.
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                Mod_BlockEntities.FURNACE_GENERATOR_BE.get(),
+                (blockEntity, side) -> blockEntity.getFuelHandler()
+        );
     }
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "create_expansion:block/heat_burner/heat_burner",
+  "textures": {
+    "1": "create_expansion:block/heat_burner_top_2"
+  }
+}

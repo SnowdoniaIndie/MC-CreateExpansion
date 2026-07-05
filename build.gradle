@@ -98,6 +98,10 @@ dependencies {
     // Reverse Motor's future Forge Energy output in-dev. localRuntime keeps it out of the
     // published jar (see the runtimeClasspath.extendsFrom localRuntime below).
     localRuntime("maven.modrinth:enderio:${enderio_version}")
+
+    // Dev-only: Create: New Age is loaded in the dev client purely as a source of block models
+    // to adapt for our own blocks. localRuntime keeps it out of the published jar.
+    localRuntime("maven.modrinth:create-new-age:${create_new_age_version}")
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

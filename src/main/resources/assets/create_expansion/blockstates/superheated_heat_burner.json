@@ -1,0 +1,18 @@
+{
+  "multipart": [
+    { "when": { "blaze": "none" },                       "apply": { "model": "create_expansion:block/heat_burner/heat_burner_disabled" } },
+    { "when": { "blaze": "smouldering|fading|kindled" },  "apply": { "model": "create_expansion:block/heat_burner/heat_burner_top_1" } },
+    { "when": { "blaze": "seething" },                    "apply": { "model": "create_expansion:block/heat_burner/heat_burner_top_2" } },
+    { "when": { "blaze": "smouldering|fading|kindled" },  "apply": { "model": "create_expansion:block/heat_burner/heat_burner_flame" } },
+    { "when": { "blaze": "seething" },                    "apply": { "model": "create_expansion:block/heat_burner/heat_burner_flame_super" } },
+
+    { "when": { "north": "true", "blaze": "smouldering|fading|kindled|seething" }, "apply": { "model": "create_expansion:block/heat_burner/heat_burner_connect_north" } },
+    { "when": { "north": "true", "blaze": "none" },                                "apply": { "model": "create_expansion:block/heat_burner/heat_burner_connect_north_disabled" } },
+    { "when": { "east": "true", "blaze": "smouldering|fading|kindled|seething" },  "apply": { "model": "create_expansion:block/heat_burner/heat_burner_connect_east" } },
+    { "when": { "east": "true", "blaze": "none" },                                 "apply": { "model": "create_expansion:block/heat_burner/heat_burner_connect_east_disabled" } },
+    { "when": { "south": "true", "blaze": "smouldering|fading|kindled|seething" }, "apply": { "model": "create_expansion:block/heat_burner/heat_burner_connect_south" } },
+    { "when": { "south": "true", "blaze": "none" },                                "apply": { "model": "create_expansion:block/heat_burner/heat_burner_connect_south_disabled" } },
+    { "when": { "west": "true", "blaze": "smouldering|fading|kindled|seething" },  "apply": { "model": "create_expansion:block/heat_burner/heat_burner_connect_west" } },
+    { "when": { "west": "true", "blaze": "none" },                                 "apply": { "model": "create_expansion:block/heat_burner/heat_burner_connect_west_disabled" } }
+  ]
+}

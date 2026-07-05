@@ -1,0 +1,24 @@
+{
+	"credit": "Made with Blockbench",
+	"texture_size": [32, 32],
+	"textures": {
+		"2": "create_expansion:block/heat_burner",
+		"particle": "create_expansion:block/heat_burner"
+	},
+	"elements": [
+		{
+			"name": "connector",
+			"from": [4, 4, 15],
+			"to": [12, 12, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [4, 0, 11]},
+			"faces": {
+				"north": {"uv": [7, 9.5, 11, 13.5], "texture": "#2"},
+				"east": {"uv": [11, 9.5, 11.5, 13.5], "texture": "#2"},
+				"south": {"uv": [7, 9.5, 11, 13.5], "texture": "#2"},
+				"west": {"uv": [11, 9.5, 11.5, 13.5], "texture": "#2"},
+				"up": {"uv": [11.5, 9.5, 15.5, 10], "texture": "#2"},
+				"down": {"uv": [11.5, 9.5, 15.5, 10], "texture": "#2"}
+			}
+		}
+	]
+}

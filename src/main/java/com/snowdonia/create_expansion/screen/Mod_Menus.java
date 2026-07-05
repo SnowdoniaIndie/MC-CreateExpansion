@@ -2,6 +2,7 @@ package com.snowdonia.create_expansion.screen;
 
 import com.snowdonia.create_expansion.CreateExpansion;
 import com.snowdonia.create_expansion.screen.custom.BedrockExtractorMenu;
+import com.snowdonia.create_expansion.screen.custom.FurnaceGeneratorMenu;
 import com.snowdonia.create_expansion.screen.custom.WaterStrainerMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
@@ -27,4 +28,8 @@ public class Mod_Menus {
     public static final Supplier<MenuType<BedrockExtractorMenu>> BEDROCK_EXTRACTOR_MENU =
             REGISTER_MENUS.register("bedrock_extractor",
                     () -> IMenuTypeExtension.create(BedrockExtractorMenu::new));
+
+    public static final Supplier<MenuType<FurnaceGeneratorMenu>> FURNACE_GENERATOR_MENU =
+            REGISTER_MENUS.register("furnace_generator",
+                    () -> IMenuTypeExtension.create(FurnaceGeneratorMenu::new));
 }

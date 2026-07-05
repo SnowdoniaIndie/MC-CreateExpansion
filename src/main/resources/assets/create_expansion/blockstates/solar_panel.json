@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    { "apply": { "model": "create_expansion:block/solar_panel/solar_panel" } },
+    { "when": { "north": "true" }, "apply": { "model": "create_expansion:block/solar_panel/solar_panel_connect_north" } },
+    { "when": { "east": "true" },  "apply": { "model": "create_expansion:block/solar_panel/solar_panel_connect_east" } },
+    { "when": { "south": "true" }, "apply": { "model": "create_expansion:block/solar_panel/solar_panel_connect_south" } },
+    { "when": { "west": "true" },  "apply": { "model": "create_expansion:block/solar_panel/solar_panel_connect_west" } }
+  ]
+}

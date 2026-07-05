@@ -29,4 +29,19 @@ public class Mod_Items
 
     // The placeable item form of the Reverse Motor block.
     public static final DeferredItem<BlockItem> ITEM_REVERSE_MOTOR = REGISTER_ITEMS.registerSimpleBlockItem(Mod_Blocks.REVERSE_MOTOR);
+
+    // The placeable item form of the Heat Burner.
+    public static final DeferredItem<BlockItem> ITEM_HEAT_BURNER = REGISTER_ITEMS.registerSimpleBlockItem(Mod_Blocks.HEAT_BURNER);
+
+    // The placeable item form of the Superheated Heat Burner.
+    public static final DeferredItem<BlockItem> ITEM_SUPERHEATED_HEAT_BURNER = REGISTER_ITEMS.registerSimpleBlockItem(Mod_Blocks.SUPERHEATED_HEAT_BURNER);
+
+    // The placeable item form of the Furnace Generator.
+    public static final DeferredItem<BlockItem> ITEM_FURNACE_GENERATOR = REGISTER_ITEMS.registerSimpleBlockItem(Mod_Blocks.FURNACE_GENERATOR);
+
+    // The placeable item form of the Heat Pipe.
+    public static final DeferredItem<BlockItem> ITEM_HEAT_PIPE = REGISTER_ITEMS.registerSimpleBlockItem(Mod_Blocks.HEAT_PIPE);
+
+    // The placeable item form of the Solar Panel.
+    public static final DeferredItem<BlockItem> ITEM_SOLAR_PANEL = REGISTER_ITEMS.registerSimpleBlockItem(Mod_Blocks.SOLAR_PANEL);
 }

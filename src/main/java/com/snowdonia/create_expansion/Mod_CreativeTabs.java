@@ -27,6 +27,11 @@ public class Mod_CreativeTabs
                 output.accept(Mod_Items.ITEM_WATER_STRAINER);
                 output.accept(Mod_Items.ITEM_BEDROCK_EXTRACTOR);
                 output.accept(Mod_Items.ITEM_REVERSE_MOTOR);
+                output.accept(Mod_Items.ITEM_HEAT_BURNER);
+                output.accept(Mod_Items.ITEM_SUPERHEATED_HEAT_BURNER);
+                output.accept(Mod_Items.ITEM_FURNACE_GENERATOR);
+                output.accept(Mod_Items.ITEM_HEAT_PIPE);
+                output.accept(Mod_Items.ITEM_SOLAR_PANEL);
             })
             .build());
 }
