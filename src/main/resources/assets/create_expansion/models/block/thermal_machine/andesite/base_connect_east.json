@@ -1,0 +1,25 @@
+{
+	"format_version": "1.21.11",
+	"credit": "Made with Blockbench",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "create_expansion:block/thermal_machine_andesite",
+		"particle": "create_expansion:block/thermal_machine_andesite"
+	},
+	"elements": [
+		{
+			"name": "connect",
+			"from": [15, 4, 4],
+			"to": [16, 12, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [15, 0, 0]},
+			"faces": {
+				"north": {"uv": [4, 10, 4.5, 14], "texture": "#0"},
+				"east": {"uv": [0, 10, 4, 14], "texture": "#0"},
+				"south": {"uv": [4, 10, 4.5, 14], "texture": "#0"},
+				"west": {"uv": [0, 10, 4, 14], "texture": "#0"},
+				"up": {"uv": [4, 10, 4.5, 14], "texture": "#0"},
+				"down": {"uv": [4, 10, 4.5, 14], "texture": "#0"}
+			}
+		}
+	]
+}

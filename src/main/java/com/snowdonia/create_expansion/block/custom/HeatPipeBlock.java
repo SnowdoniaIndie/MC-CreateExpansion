@@ -1,6 +1,7 @@
 package com.snowdonia.create_expansion.block.custom;
 
 import com.mojang.serialization.MapCodec;
+import com.snowdonia.create_expansion.heat.HeatFaceConnectable;
 import com.snowdonia.create_expansion.heat.HeatNetworkManager;
 import com.snowdonia.create_expansion.heat.HeatSourceBlock;
 import net.minecraft.Util;
@@ -80,7 +81,24 @@ public class HeatPipeBlock extends PipeBlock {
     @Override
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbourState,
                                      LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
-        return updateConnections(state, direction, level, pos);
+        BlockState updated = updateConnections(state, direction, level, pos);
+        // A neighbour change can open or close a side here - bridging or severing networks - without any
+        // onPlace/onRemove firing. If we don't flag that, the affected network is never invalidated and a
+        // stale copy can linger and double-drive its consumers. So mark dirty whenever a real connection changes.
+        if (level instanceof Level realLevel && connectionsChanged(state, updated)) {
+            markNetworkDirty(realLevel, pos);
+        }
+        return updated;
+    }
+
+    private static boolean connectionsChanged(BlockState before, BlockState after) {
+        for (Direction direction : Direction.values()) {
+            BooleanProperty property = PROPERTY_BY_DIRECTION.get(direction);
+            if (before.getValue(property) != after.getValue(property)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     // Pipes hold no heat and don't tick; they only need to tell the network its shape changed.
@@ -110,7 +128,7 @@ public class HeatPipeBlock extends PipeBlock {
         // Any side that is open in the shape but has no real neighbour is a dead end: cap it.
         for (Direction direction : Direction.values()) {
             boolean open = state.getValue(PROPERTY_BY_DIRECTION.get(direction));
-            boolean realNeighbour = canConnectTo(world.getBlockState(pos.relative(direction)));
+            boolean realNeighbour = canConnectTo(world.getBlockState(pos.relative(direction)), direction);
             state = state.setValue(CAPPED_BY_DIRECTION.get(direction), open && !realNeighbour);
         }
         return state;
@@ -130,7 +148,7 @@ public class HeatPipeBlock extends PipeBlock {
         int connections = 0;
         Direction onlyConnection = null;
         for (Direction d : Direction.values()) {
-            boolean connect = canConnectTo(world.getBlockState(pos.relative(d)));
+            boolean connect = canConnectTo(world.getBlockState(pos.relative(d)), d);
             state = state.setValue(PROPERTY_BY_DIRECTION.get(d), connect);
             if (connect) {
                 connections++;
@@ -159,10 +177,15 @@ public class HeatPipeBlock extends PipeBlock {
                 .setValue(PROPERTY_BY_DIRECTION.get(preferred.getOpposite()), true);
     }
 
-    private static boolean canConnectTo(BlockState neighbour) {
+    private static boolean canConnectTo(BlockState neighbour, Direction fromPipe) {
         Block block = neighbour.getBlock();
-        return block instanceof HeatPipeBlock
+        boolean heatBlock = block instanceof HeatPipeBlock
                 || block instanceof HeatBurner
                 || block instanceof HeatSourceBlock;
+        if (!heatBlock) {
+            return false;
+        }
+        // Respect a neighbour that refuses this face (e.g. the solar panel's top).
+        return !(block instanceof HeatFaceConnectable f) || f.connectsOnHeatFace(neighbour, fromPipe.getOpposite());
     }
 }

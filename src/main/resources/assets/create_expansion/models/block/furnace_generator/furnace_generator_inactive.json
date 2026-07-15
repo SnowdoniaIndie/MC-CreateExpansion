@@ -1,0 +1,7 @@
+{
+	"parent": "create_expansion:block/furnace_generator/furnace_generator",
+	"textures": {
+		"0": "create_expansion:block/furnace_generator_inactive",
+		"particle": "create_expansion:block/furnace_generator_inactive"
+	}
+}

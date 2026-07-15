@@ -1,5 +1,20 @@
 {
-  "variants": {
-    "": { "model": "create_expansion:block/furnace_generator/furnace_generator" }
-  }
+  "multipart": [
+    { "apply": { "model": "create_expansion:block/thermal_machine/andesite/base_body" } },
+
+    { "when": { "lit": "true", "facing": "north" }, "apply": { "model": "create_expansion:block/furnace_generator/furnace_generator" } },
+    { "when": { "lit": "true", "facing": "east" },  "apply": { "model": "create_expansion:block/furnace_generator/furnace_generator", "y": 90 } },
+    { "when": { "lit": "true", "facing": "south" }, "apply": { "model": "create_expansion:block/furnace_generator/furnace_generator", "y": 180 } },
+    { "when": { "lit": "true", "facing": "west" },  "apply": { "model": "create_expansion:block/furnace_generator/furnace_generator", "y": 270 } },
+
+    { "when": { "lit": "false", "facing": "north" }, "apply": { "model": "create_expansion:block/furnace_generator/furnace_generator_inactive" } },
+    { "when": { "lit": "false", "facing": "east" },  "apply": { "model": "create_expansion:block/furnace_generator/furnace_generator_inactive", "y": 90 } },
+    { "when": { "lit": "false", "facing": "south" }, "apply": { "model": "create_expansion:block/furnace_generator/furnace_generator_inactive", "y": 180 } },
+    { "when": { "lit": "false", "facing": "west" },  "apply": { "model": "create_expansion:block/furnace_generator/furnace_generator_inactive", "y": 270 } },
+
+    { "when": { "north": "true" }, "apply": { "model": "create_expansion:block/thermal_machine/andesite/base_connect_north" } },
+    { "when": { "east": "true" },  "apply": { "model": "create_expansion:block/thermal_machine/andesite/base_connect_east" } },
+    { "when": { "south": "true" }, "apply": { "model": "create_expansion:block/thermal_machine/andesite/base_connect_south" } },
+    { "when": { "west": "true" },  "apply": { "model": "create_expansion:block/thermal_machine/andesite/base_connect_west" } }
+  ]
 }

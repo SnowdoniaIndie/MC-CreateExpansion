@@ -10,8 +10,10 @@
   "block.create_expansion.heat_burner": "Heat Burner",
   "block.create_expansion.superheated_heat_burner": "Superheated Heat Burner",
   "block.create_expansion.furnace_generator": "Furnace Generator",
+  "block.create_expansion.diesel_generator": "Diesel Generator",
   "block.create_expansion.heat_pipe": "Heat Pipe",
   "block.create_expansion.solar_panel": "Solar Panel",
+  "block.create_expansion.heat_battery": "Heat Battery",
 
   "create_expansion.jei.category.water_strainer": "Water Strainer",
   "create_expansion.jei.water_strainer.chance": "Chance: %s%%",

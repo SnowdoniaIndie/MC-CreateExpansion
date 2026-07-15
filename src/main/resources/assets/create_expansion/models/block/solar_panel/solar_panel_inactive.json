@@ -1,0 +1,7 @@
+{
+	"parent": "create_expansion:block/solar_panel/solar_panel",
+	"textures": {
+		"0": "create_expansion:block/solar_panel_inactive",
+		"particle": "create_expansion:block/solar_panel_inactive"
+	}
+}

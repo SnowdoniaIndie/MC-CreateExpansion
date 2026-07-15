@@ -1,0 +1,8 @@
+{
+  "values": [
+    "create_expansion:heat_pipe",
+    "create_expansion:solar_panel",
+    "create_expansion:heat_burner",
+    "create_expansion:superheated_heat_burner"
+  ]
+}

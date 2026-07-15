@@ -4,6 +4,8 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.snowdonia.create_expansion.CreateExpansion;
 import com.snowdonia.create_expansion.block.custom.BedrockExtractorBlock;
+import com.snowdonia.create_expansion.block.custom.DieselGeneratorBlock;
+import com.snowdonia.create_expansion.block.custom.HeatBatteryBlock;
 import com.snowdonia.create_expansion.block.custom.HeatBurner;
 import com.snowdonia.create_expansion.block.custom.FurnaceGeneratorBlock;
 import com.snowdonia.create_expansion.block.custom.HeatPipeBlock;
@@ -57,7 +59,9 @@ public class Mod_Blocks {
     public static final DeferredBlock<HeatBurner> HEAT_BURNER = REGISTER_BLOCKS.registerBlock(
             "heat_burner",
             properties -> new HeatBurner(properties,
-                    HeatBurner.STANDARD_COST_PER_TICK, HeatLevel.KINDLED),
+                    HeatBurner.STANDARD_COST_PER_TICK, HeatBurner.STANDARD_HEAT_UP_RATE,
+                    HeatBurner.STANDARD_MAX_TEMPERATURE,
+                    HeatBurner.STANDARD_KINDLED_TEMPERATURE, HeatBurner.STANDARD_SEETHING_TEMPERATURE),
             BlockBehaviour.Properties.of()
                     .strength(3.5f)
                     .sound(SoundType.NETHERITE_BLOCK)
@@ -71,7 +75,9 @@ public class Mod_Blocks {
     public static final DeferredBlock<HeatBurner> SUPERHEATED_HEAT_BURNER = REGISTER_BLOCKS.registerBlock(
             "superheated_heat_burner",
             properties -> new HeatBurner(properties,
-                    HeatBurner.SUPERHEATED_COST_PER_TICK, HeatLevel.SEETHING),
+                    HeatBurner.SUPERHEATED_COST_PER_TICK, HeatBurner.SUPERHEATED_HEAT_UP_RATE,
+                    HeatBurner.SUPERHEATED_MAX_TEMPERATURE,
+                    HeatBurner.SUPERHEATED_KINDLED_TEMPERATURE, HeatBurner.SUPERHEATED_SEETHING_TEMPERATURE),
             BlockBehaviour.Properties.of()
                     .strength(3.5f)
                     .sound(SoundType.NETHERITE_BLOCK)
@@ -87,6 +93,20 @@ public class Mod_Blocks {
             BlockBehaviour.Properties.of()
                     .strength(3.5f)
                     .sound(SoundType.NETHERITE_BLOCK)
+                    .lightLevel(state -> state.getValue(FurnaceGeneratorBlock.LIT) ? 13 : 0) // glows while burning
+                    .noOcclusion() // not a full cube - don't cull neighbours (e.g. heat pipe end caps)
+                    .requiresCorrectToolForDrops()
+    );
+
+    // Duplicate of the Furnace Generator, to be reworked to run on liquid fuel.
+    public static final DeferredBlock<DieselGeneratorBlock> DIESEL_GENERATOR = REGISTER_BLOCKS.registerBlock(
+            "diesel_generator",
+            DieselGeneratorBlock::new,
+            BlockBehaviour.Properties.of()
+                    .strength(3.5f)
+                    .sound(SoundType.NETHERITE_BLOCK)
+                    .lightLevel(state -> state.getValue(DieselGeneratorBlock.LIT) ? 13 : 0) // glows while burning
+                    .noOcclusion() // not a full cube - don't cull neighbours (e.g. heat pipe end caps)
                     .requiresCorrectToolForDrops()
     );
 
@@ -105,6 +125,18 @@ public class Mod_Blocks {
     public static final DeferredBlock<SolarPanelBlock> SOLAR_PANEL = REGISTER_BLOCKS.registerBlock(
             "solar_panel",
             SolarPanelBlock::new,
+            BlockBehaviour.Properties.of()
+                    .strength(2.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion() // not a full cube - don't cull neighbours
+                    .requiresCorrectToolForDrops()
+    );
+
+    // A heat buffer: stores surplus heat and feeds it back (up to 16 HU/tick) when the network is short.
+    // Same low-slab shape as the Solar Panel.
+    public static final DeferredBlock<HeatBatteryBlock> HEAT_BATTERY = REGISTER_BLOCKS.registerBlock(
+            "heat_battery",
+            HeatBatteryBlock::new,
             BlockBehaviour.Properties.of()
                     .strength(2.0f)
                     .sound(SoundType.METAL)

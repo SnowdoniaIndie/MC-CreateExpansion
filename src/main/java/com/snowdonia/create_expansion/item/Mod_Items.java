@@ -39,9 +39,15 @@ public class Mod_Items
     // The placeable item form of the Furnace Generator.
     public static final DeferredItem<BlockItem> ITEM_FURNACE_GENERATOR = REGISTER_ITEMS.registerSimpleBlockItem(Mod_Blocks.FURNACE_GENERATOR);
 
+    // The placeable item form of the Diesel Generator.
+    public static final DeferredItem<BlockItem> ITEM_DIESEL_GENERATOR = REGISTER_ITEMS.registerSimpleBlockItem(Mod_Blocks.DIESEL_GENERATOR);
+
     // The placeable item form of the Heat Pipe.
     public static final DeferredItem<BlockItem> ITEM_HEAT_PIPE = REGISTER_ITEMS.registerSimpleBlockItem(Mod_Blocks.HEAT_PIPE);
 
     // The placeable item form of the Solar Panel.
     public static final DeferredItem<BlockItem> ITEM_SOLAR_PANEL = REGISTER_ITEMS.registerSimpleBlockItem(Mod_Blocks.SOLAR_PANEL);
+
+    // The placeable item form of the Heat Battery.
+    public static final DeferredItem<BlockItem> ITEM_HEAT_BATTERY = REGISTER_ITEMS.registerSimpleBlockItem(Mod_Blocks.HEAT_BATTERY);
 }

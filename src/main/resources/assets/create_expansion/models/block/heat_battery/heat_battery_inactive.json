@@ -1,0 +1,7 @@
+{
+	"parent": "create_expansion:block/heat_battery/heat_battery",
+	"textures": {
+		"0": "create_expansion:block/heat_battery_inactive",
+		"particle": "create_expansion:block/heat_battery_inactive"
+	}
+}

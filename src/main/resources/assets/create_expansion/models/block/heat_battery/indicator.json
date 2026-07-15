@@ -1,0 +1,20 @@
+{
+	"format_version": "1.21.11",
+	"credit": "Placeholder charge-indicator needle for the Heat Battery - reshape freely",
+	"textures": {
+		"0": "create_expansion:block/heat_battery",
+		"particle": "create_expansion:block/heat_battery"
+	},
+	"elements": [
+		{
+			"name": "needle",
+			"from": [16.05, 6.4, 7.5],
+			"to": [16.05, 9.4, 8.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0.4, 0]},
+			"faces": {
+				"east": {"uv": [7, 6.5, 7.5, 7], "texture": "#0"},
+				"west": {"uv": [7, 6.5, 7.5, 7], "texture": "#0"}
+			}
+		}
+	]
+}

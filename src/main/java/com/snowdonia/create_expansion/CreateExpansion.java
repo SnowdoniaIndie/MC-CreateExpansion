@@ -3,11 +3,14 @@ package com.snowdonia.create_expansion;
 import com.snowdonia.create_expansion.block.Mod_Blocks;
 import com.snowdonia.create_expansion.block.entity.Mod_BlockEntities;
 import com.snowdonia.create_expansion.client.Mod_BlockEntityRenderers;
+import com.snowdonia.create_expansion.client.Mod_RenderTypes;
 import com.snowdonia.create_expansion.client.pipe.Mod_PipeModels;
 import com.snowdonia.create_expansion.config.Mod_Config;
+import com.snowdonia.create_expansion.event.Mod_BoilerHeaters;
 import com.snowdonia.create_expansion.event.Mod_Capabilities;
 import com.snowdonia.create_expansion.event.Mod_HeatNetworkEvents;
 import com.snowdonia.create_expansion.event.Mod_StressValues;
+import com.snowdonia.create_expansion.fuel.DieselFuels;
 import com.snowdonia.create_expansion.item.Mod_Items;
 import com.snowdonia.create_expansion.screen.Mod_MenuScreens;
 import com.snowdonia.create_expansion.screen.Mod_Menus;
@@ -38,6 +41,8 @@ public class CreateExpansion
         Mod_Capabilities.register(eventBus);
         Mod_Menus.register(eventBus);
         Mod_StressValues.register(eventBus);
+        Mod_BoilerHeaters.register(eventBus);
+        DieselFuels.register(eventBus);
 
         // Heat network lifecycle + ticking listen on the game bus, not the mod bus.
         NeoForge.EVENT_BUS.register(Mod_HeatNetworkEvents.class);
@@ -50,6 +55,7 @@ public class CreateExpansion
             Mod_MenuScreens.register(eventBus);
             Mod_BlockEntityRenderers.register(eventBus);
             Mod_PipeModels.register(eventBus);
+            Mod_RenderTypes.register(eventBus);
         }
     }
 }

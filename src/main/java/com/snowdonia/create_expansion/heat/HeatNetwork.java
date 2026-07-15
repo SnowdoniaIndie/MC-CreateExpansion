@@ -32,9 +32,10 @@ public class HeatNetwork {
 
     // Every pipe/generator/burner position in this network (used for the manager's index).
     private final Set<BlockPos> members = new HashSet<>();
-    // Subsets of members that actually produce / consume heat.
+    // Subsets of members that actually produce / consume / buffer heat.
     private final List<BlockPos> sources = new ArrayList<>();
     private final List<BlockPos> sinks = new ArrayList<>();
+    private final List<BlockPos> batteries = new ArrayList<>();
 
     // Last tick's balance, kept for callers that want to inspect the network (goggles, later batteries).
     private int production = 0;
@@ -57,11 +58,13 @@ public class HeatNetwork {
         return running;
     }
 
-    /** True for the three block types that can belong to a heat network. */
+    /** True for the block types that can belong to a heat network. (A battery is also a HeatSourceBlock,
+     *  so it is already covered, but the marker is listed for clarity.) */
     public static boolean isHeatMember(BlockGetter level, BlockPos pos) {
         Block block = level.getBlockState(pos).getBlock();
         return block instanceof HeatPipeBlock
                 || block instanceof HeatSourceBlock
+                || block instanceof HeatStorageBlock
                 || block instanceof HeatBurner;
     }
 
@@ -84,7 +87,11 @@ public class HeatNetwork {
             Block block = state.getBlock();
             boolean isPipe = block instanceof HeatPipeBlock;
 
-            if (block instanceof HeatSourceBlock) {
+            // Check the battery marker first: a battery is also a HeatSourceBlock (for connection), but it
+            // buffers rather than produces, so it must go to the battery list, not the source list.
+            if (block instanceof HeatStorageBlock) {
+                network.batteries.add(pos);
+            } else if (block instanceof HeatSourceBlock) {
                 network.sources.add(pos);
             } else if (block instanceof HeatBurner) {
                 network.sinks.add(pos);
@@ -124,8 +131,19 @@ public class HeatNetwork {
     private static boolean connects(BlockGetter level, BlockPos pos, BlockState state, boolean isPipe, Direction direction) {
         BlockState neighbour = level.getBlockState(pos.relative(direction));
         Block neighbourBlock = neighbour.getBlock();
+
+        // Per-face vetoes: either side can refuse a connection on a given face (e.g. the solar top).
+        if (state.getBlock() instanceof HeatFaceConnectable f && !f.connectsOnHeatFace(state, direction)) {
+            return false;
+        }
+        if (neighbourBlock instanceof HeatFaceConnectable nf && !nf.connectsOnHeatFace(neighbour, direction.getOpposite())) {
+            return false;
+        }
+
         boolean neighbourIsPipe = neighbourBlock instanceof HeatPipeBlock;
-        boolean neighbourIsNode = neighbourBlock instanceof HeatSourceBlock || neighbourBlock instanceof HeatBurner;
+        boolean neighbourIsNode = neighbourBlock instanceof HeatSourceBlock
+                || neighbourBlock instanceof HeatStorageBlock
+                || neighbourBlock instanceof HeatBurner;
 
         if (isPipe) {
             if (!isOpen(state, direction)) {
@@ -169,13 +187,55 @@ public class HeatNetwork {
             }
         }
 
-        boolean run = prod >= cons;
+        // Live batteries in this network.
+        List<HeatStorage> storages = new ArrayList<>();
+        for (BlockPos pos : batteries) {
+            if (level.getBlockEntity(pos) instanceof HeatStorage storage) {
+                storages.add(storage);
+            }
+        }
+
+        // Every battery is told its transfer exactly once per tick - including 0 - so it can report whether
+        // it is consuming, producing, or idle.
+        boolean run;
+        if (prod >= cons) {
+            // Surplus (or exactly balanced): the network runs; store any leftover across the batteries.
+            run = true;
+            int surplus = prod - cons;
+            for (HeatStorage storage : storages) {
+                int taken = surplus > 0 ? storage.charge(surplus) : 0;
+                surplus -= taken;
+                storage.setTransfer(taken);
+            }
+        } else {
+            // Shortfall: the batteries make up the difference, but only if together they can fully cover it.
+            // Otherwise the network can't run anyway, so they stay idle and keep their charge.
+            int deficit = cons - prod;
+            int available = 0;
+            for (HeatStorage storage : storages) {
+                available += storage.availableDischarge();
+            }
+            run = available >= deficit;
+            int remaining = deficit;
+            for (HeatStorage storage : storages) {
+                int given = run && remaining > 0 ? storage.discharge(remaining) : 0;
+                remaining -= given;
+                storage.setTransfer(-given);
+            }
+        }
+
         production = prod;
         consumption = cons;
         running = run && !consumers.isEmpty();
 
         for (HeatConsumer consumer : consumers) {
             consumer.setPowered(run);
+        }
+        // Sources may also reflect the verdict visually (e.g. a Solar Panel's connector indicators).
+        for (BlockPos pos : sources) {
+            if (level.getBlockEntity(pos) instanceof HeatPowerDisplay display) {
+                display.setNetworkPowered(run);
+            }
         }
     }
 }

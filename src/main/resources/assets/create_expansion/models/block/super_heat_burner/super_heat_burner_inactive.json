@@ -1,0 +1,7 @@
+{
+  "parent": "create_expansion:block/heat_burner/heat_burner",
+  "textures": {
+    "2": "create_expansion:block/super_heat_burner_inactive",
+    "particle": "create_expansion:block/super_heat_burner_inactive"
+  }
+}

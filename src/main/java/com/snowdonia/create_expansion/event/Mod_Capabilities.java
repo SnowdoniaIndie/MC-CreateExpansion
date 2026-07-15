@@ -53,5 +53,12 @@ public class Mod_Capabilities {
                 Mod_BlockEntities.FURNACE_GENERATOR_BE.get(),
                 (blockEntity, side) -> blockEntity.getFuelHandler()
         );
+
+        // The Diesel Generator exposes its internal fuel tank so fluid pipes can fill it.
+        event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                Mod_BlockEntities.DIESEL_GENERATOR_BE.get(),
+                (blockEntity, side) -> blockEntity.getFluidTank()
+        );
     }
 }

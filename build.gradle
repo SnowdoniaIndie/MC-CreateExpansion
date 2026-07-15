@@ -102,6 +102,10 @@ dependencies {
     // Dev-only: Create: New Age is loaded in the dev client purely as a source of block models
     // to adapt for our own blocks. localRuntime keeps it out of the published jar.
     localRuntime("maven.modrinth:create-new-age:${create_new_age_version}")
+
+    // Dev-only: Create: Diesel Generators is loaded in-dev as a reference for its data-driven
+    // liquid-fuel system. localRuntime keeps it out of the published jar.
+    localRuntime("maven.modrinth:create-diesel-generators:${create_diesel_generators_version}")
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

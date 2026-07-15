@@ -1,0 +1,7 @@
+{
+	"parent": "create_expansion:block/diesel_generator/diesel_generator",
+	"textures": {
+		"0": "create_expansion:block/diesel_generator_inactive",
+		"particle": "create_expansion:block/diesel_generator_inactive"
+	}
+}

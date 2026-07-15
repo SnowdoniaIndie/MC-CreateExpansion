@@ -5,6 +5,8 @@ import com.snowdonia.create_expansion.block.Mod_Blocks;
 import com.snowdonia.create_expansion.block.entity.custom.BedrockExtractorBlockEntity;
 import com.snowdonia.create_expansion.block.entity.custom.HeatBurnerBlockEntity;
 import com.snowdonia.create_expansion.block.entity.custom.FurnaceGeneratorBlockEntity;
+import com.snowdonia.create_expansion.block.entity.custom.DieselGeneratorBlockEntity;
+import com.snowdonia.create_expansion.block.entity.custom.HeatBatteryBlockEntity;
 import com.snowdonia.create_expansion.block.entity.custom.ReverseMotorBlockEntity;
 import com.snowdonia.create_expansion.block.entity.custom.SolarPanelBlockEntity;
 import com.snowdonia.create_expansion.block.entity.custom.WaterStrainerBlockEntity;
@@ -60,10 +62,24 @@ public class Mod_BlockEntities {
                             Mod_Blocks.FURNACE_GENERATOR.get()
                     ).build(null));
 
+    public static final Supplier<BlockEntityType<DieselGeneratorBlockEntity>> DIESEL_GENERATOR_BE =
+            REGISTER_BLOCK_ENTITIES.register("diesel_generator",
+                    () -> BlockEntityType.Builder.of(
+                            DieselGeneratorBlockEntity::new,
+                            Mod_Blocks.DIESEL_GENERATOR.get()
+                    ).build(null));
+
     public static final Supplier<BlockEntityType<SolarPanelBlockEntity>> SOLAR_PANEL_BE =
             REGISTER_BLOCK_ENTITIES.register("solar_panel",
                     () -> BlockEntityType.Builder.of(
                             SolarPanelBlockEntity::new,
                             Mod_Blocks.SOLAR_PANEL.get()
+                    ).build(null));
+
+    public static final Supplier<BlockEntityType<HeatBatteryBlockEntity>> HEAT_BATTERY_BE =
+            REGISTER_BLOCK_ENTITIES.register("heat_battery",
+                    () -> BlockEntityType.Builder.of(
+                            HeatBatteryBlockEntity::new,
+                            Mod_Blocks.HEAT_BATTERY.get()
                     ).build(null));
 }

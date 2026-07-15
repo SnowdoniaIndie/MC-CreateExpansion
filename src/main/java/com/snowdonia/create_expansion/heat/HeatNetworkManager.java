@@ -29,9 +29,10 @@ public class HeatNetworkManager {
     private static final Map<ResourceKey<Level>, HeatNetworkManager> MANAGERS = new HashMap<>();
 
     private final ServerLevel level;
-    // Index from any member position to its network, so "what network is this?" is O(1).
+    // Index from any member position to its network, so "what network is this?" is O(1). This is the
+    // single source of truth for which networks are live: the set to tick is derived from it each tick,
+    // so a network object whose positions were reassigned to a newer one is simply never ticked again.
     private final Map<BlockPos, HeatNetwork> networkByPos = new HashMap<>();
-    private final Set<HeatNetwork> networks = new HashSet<>();
     // Positions whose network membership must be resolved before the next tick.
     private final Set<BlockPos> dirty = new HashSet<>();
 
@@ -80,7 +81,6 @@ public class HeatNetworkManager {
                 networkByPos.remove(member);
                 dirty.add(member);
             }
-            networks.remove(existing);
         }
         dirty.add(immutable);
     }
@@ -91,7 +91,10 @@ public class HeatNetworkManager {
         if (!dirty.isEmpty()) {
             rebuildDirty();
         }
-        for (HeatNetwork network : networks) {
+        // Derive the live set from the index (deduplicated) rather than a separately-maintained set, so an
+        // orphaned network - one whose positions were overwritten by a newer network - can never be ticked
+        // and therefore can't double-drive a shared consumer.
+        for (HeatNetwork network : new HashSet<>(networkByPos.values())) {
             network.tick(level);
         }
     }
@@ -109,7 +112,6 @@ public class HeatNetworkManager {
                 continue;
             }
             HeatNetwork network = HeatNetwork.build(level, pos, maxSize);
-            networks.add(network);
             for (BlockPos member : network.members()) {
                 networkByPos.put(member, network);
             }

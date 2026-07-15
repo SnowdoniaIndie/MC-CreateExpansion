@@ -1,7 +1,0 @@
-{
-	"parent": "create_expansion:block/heat_burner/heat_burner_connect_north",
-	"textures": {
-		"2": "create_expansion:block/heat_burner_disabled",
-		"particle": "create_expansion:block/heat_burner_disabled"
-	}
-}

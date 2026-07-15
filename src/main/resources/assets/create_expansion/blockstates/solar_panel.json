@@ -1,9 +1,13 @@
 {
   "multipart": [
-    { "apply": { "model": "create_expansion:block/solar_panel/solar_panel" } },
-    { "when": { "north": "true" }, "apply": { "model": "create_expansion:block/solar_panel/solar_panel_connect_north" } },
-    { "when": { "east": "true" },  "apply": { "model": "create_expansion:block/solar_panel/solar_panel_connect_east" } },
-    { "when": { "south": "true" }, "apply": { "model": "create_expansion:block/solar_panel/solar_panel_connect_south" } },
-    { "when": { "west": "true" },  "apply": { "model": "create_expansion:block/solar_panel/solar_panel_connect_west" } }
+    { "apply": { "model": "create_expansion:block/thermal_machine/brass/base_body" } },
+
+    { "when": { "lit": "true" },  "apply": { "model": "create_expansion:block/solar_panel/solar_panel" } },
+    { "when": { "lit": "false" }, "apply": { "model": "create_expansion:block/solar_panel/solar_panel_inactive" } },
+
+    { "when": { "north": "true" }, "apply": { "model": "create_expansion:block/thermal_machine/brass/base_connect_north" } },
+    { "when": { "east": "true" },  "apply": { "model": "create_expansion:block/thermal_machine/brass/base_connect_east" } },
+    { "when": { "south": "true" }, "apply": { "model": "create_expansion:block/thermal_machine/brass/base_connect_south" } },
+    { "when": { "west": "true" },  "apply": { "model": "create_expansion:block/thermal_machine/brass/base_connect_west" } }
   ]
 }

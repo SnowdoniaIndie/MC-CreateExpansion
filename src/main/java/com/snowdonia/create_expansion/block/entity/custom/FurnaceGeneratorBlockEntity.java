@@ -2,8 +2,11 @@ package com.snowdonia.create_expansion.block.entity.custom;
 
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.utility.CreateLang;
+import com.snowdonia.create_expansion.block.custom.FurnaceGeneratorBlock;
 import com.snowdonia.create_expansion.block.entity.Mod_BlockEntities;
+import com.snowdonia.create_expansion.heat.HeatIcons;
 import com.snowdonia.create_expansion.heat.HeatNetworkManager;
+import com.snowdonia.create_expansion.heat.HeatPowerDisplay;
 import com.snowdonia.create_expansion.heat.HeatSource;
 import com.snowdonia.create_expansion.screen.custom.FurnaceGeneratorMenu;
 import net.minecraft.ChatFormatting;
@@ -37,14 +40,14 @@ import java.util.List;
  * Each fuel item lasts for HU worth of ticks scaled by its furnace burn time (one coal =
  * {@link #HEAT_PER_COAL}).
  */
-public class FurnaceGeneratorBlockEntity extends BlockEntity implements MenuProvider, HeatSource, IHaveGoggleInformation {
+public class FurnaceGeneratorBlockEntity extends BlockEntity implements MenuProvider, HeatSource, HeatPowerDisplay, IHaveGoggleInformation {
 
     /** Vanilla furnace burn time of one piece of coal (ticks) - the anchor for scaling fuel value. */
     private static final int COAL_BURN_TICKS = 1600;
     /** HU one piece of coal is worth; other fuels scale by their furnace burn time relative to this. */
     private static final int HEAT_PER_COAL = 1600;
     /** HU the generator produces per tick while burning; also sets how fast fuel burns. */
-    private static final int OUTPUT_PER_TICK = 8;
+    private static final int OUTPUT_PER_TICK = 1;
     /** How often (in ticks) the burn readout is pushed to nearby clients for the goggle/GUI. */
     private static final int SYNC_INTERVAL = 10;
 
@@ -130,7 +133,7 @@ public class FurnaceGeneratorBlockEntity extends BlockEntity implements MenuProv
 
     /**
      * HU produced per tick while burning. Also sets how fast fuel burns: an item worth V HU lasts
-     * V / this ticks (at 8/tick a 1600 HU coal burns over 200 ticks).
+     * V / this ticks (at 1/tick a 1600 HU coal burns for 1600 ticks, matching a vanilla furnace).
      */
     private int outputPerTick() {
         return OUTPUT_PER_TICK;
@@ -141,6 +144,15 @@ public class FurnaceGeneratorBlockEntity extends BlockEntity implements MenuProv
     public int productionRate() {
         boolean fuelled = burnHeatRemaining > 0 || fuelValue(fuel.getStackInSlot(0)) > 0;
         return fuelled ? OUTPUT_PER_TICK : 0;
+    }
+
+    // The network calls this each tick with its run/no-run verdict; it drives the connector colour.
+    @Override
+    public void setNetworkPowered(boolean powered) {
+        BlockState state = getBlockState();
+        if (state.hasProperty(FurnaceGeneratorBlock.POWERED) && state.getValue(FurnaceGeneratorBlock.POWERED) != powered) {
+            level.setBlock(worldPosition, state.setValue(FurnaceGeneratorBlock.POWERED, powered), Block.UPDATE_ALL);
+        }
     }
 
     // Join / leave the heat network as the block entity loads and is removed.
@@ -163,30 +175,48 @@ public class FurnaceGeneratorBlockEntity extends BlockEntity implements MenuProv
         }
     }
 
+    /** Consumes one fuel item from the slot into the burn buffer. Returns true if an item was loaded. */
+    private boolean loadNextFuel() {
+        int value = fuelValue(fuel.getStackInSlot(0));
+        if (value <= 0) {
+            return false;
+        }
+        fuel.extractItem(0, 1, false);
+        burnHeatRemaining = value;
+        burnHeatTotal = value;
+        return true;
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, FurnaceGeneratorBlockEntity be) {
         boolean changed = false;
 
-        // Always burn while fuelled - the heat is produced whether the network uses it or not. Load the
-        // next item the moment the current one is spent (in the SAME tick) so production never gaps
-        // between fuel items.
+        // Always burn while fuelled - the heat is produced whether the network uses it or not. Pick up a
+        // fuel item if we're not already burning one (e.g. fuel was just inserted after running dry).
         if (be.burnHeatRemaining <= 0) {
-            int value = fuelValue(be.fuel.getStackInSlot(0));
-            if (value > 0) {
-                be.fuel.extractItem(0, 1, false);
-                be.burnHeatRemaining = value;
-                be.burnHeatTotal = value;
-                changed = true;
-            }
+            changed |= be.loadNextFuel();
         }
 
         if (be.burnHeatRemaining > 0) {
             // Spend this tick's worth of the burning item (a min() guard against the last partial tick).
             be.burnHeatRemaining -= Math.min(be.outputPerTick(), be.burnHeatRemaining);
+            // If that spent the last of the item, load the next one in the SAME tick so production never
+            // gaps between fuel items (otherwise the burn state would blink off for a single tick).
+            if (be.burnHeatRemaining <= 0) {
+                be.loadNextFuel();
+            }
             changed = true;
         }
 
         if (changed) {
             be.setChanged();
+        }
+
+        // Reflect whether we're actively burning in the blockstate (drives the block texture). Read the
+        // state fresh so we don't clobber POWERED if the network flipped it earlier this tick.
+        BlockState current = be.getBlockState();
+        boolean burning = be.burnHeatRemaining > 0;
+        if (current.hasProperty(FurnaceGeneratorBlock.LIT) && current.getValue(FurnaceGeneratorBlock.LIT) != burning) {
+            level.setBlock(pos, current.setValue(FurnaceGeneratorBlock.LIT, burning), Block.UPDATE_ALL);
         }
 
         // Push the burn readout to clients (for the goggle overlay / GUI flame), throttled and on change.
@@ -203,10 +233,26 @@ public class FurnaceGeneratorBlockEntity extends BlockEntity implements MenuProv
         CreateLang.text("Furnace Generator")
                 .style(ChatFormatting.WHITE)
                 .forGoggles(tooltip);
-        boolean burning = productionRate() > 0;
-        CreateLang.text(burning ? "Produces " + OUTPUT_PER_TICK + " HU/tick" : "No fuel")
-                .style(burning ? ChatFormatting.GOLD : ChatFormatting.DARK_GRAY)
-                .forGoggles(tooltip, 1);
+        boolean powered = getBlockState().hasProperty(FurnaceGeneratorBlock.POWERED)
+                && getBlockState().getValue(FurnaceGeneratorBlock.POWERED);
+        // First line only appears when disabled (the network can't cover its demand).
+        if (!powered) {
+            CreateLang.text("Not enough heat")
+                    .style(ChatFormatting.RED)
+                    .forGoggles(tooltip, 1);
+        }
+
+        // Second line is the generator's own production status.
+        if (burnHeatRemaining > 0) {
+            CreateLang.text("Producing " + OUTPUT_PER_TICK + " ")
+                    .style(ChatFormatting.GREEN)
+                    .add(HeatIcons.flame())
+                    .forGoggles(tooltip, 1);
+        } else {
+            CreateLang.text("Inactive")
+                    .style(ChatFormatting.GRAY)
+                    .forGoggles(tooltip, 1);
+        }
         return true;
     }
 

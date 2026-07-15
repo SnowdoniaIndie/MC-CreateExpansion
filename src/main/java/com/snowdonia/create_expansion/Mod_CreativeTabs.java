@@ -30,8 +30,10 @@ public class Mod_CreativeTabs
                 output.accept(Mod_Items.ITEM_HEAT_BURNER);
                 output.accept(Mod_Items.ITEM_SUPERHEATED_HEAT_BURNER);
                 output.accept(Mod_Items.ITEM_FURNACE_GENERATOR);
+                output.accept(Mod_Items.ITEM_DIESEL_GENERATOR);
                 output.accept(Mod_Items.ITEM_HEAT_PIPE);
                 output.accept(Mod_Items.ITEM_SOLAR_PANEL);
+                output.accept(Mod_Items.ITEM_HEAT_BATTERY);
             })
             .build());
 }
